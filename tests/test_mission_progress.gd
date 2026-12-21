@@ -5,6 +5,7 @@ const MISSION_SERVICE := preload("res://scripts/mission_progress_service.gd")
 func _initialize() -> void:
     var service = MISSION_SERVICE.new()
     service.chapters = service._load_chapters()
+    service.persist_to_disk = false
     assert(service.chapters.size() == 7)
     assert(service.is_chapter_unlocked("ch01_new_day"))
     assert(not service.is_chapter_unlocked("ch02_market_count"))
