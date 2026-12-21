@@ -5,6 +5,7 @@ const MOBILE_CONTROLS := preload("res://scripts/mobile_controls.gd")
 const MARKET_CHALLENGE := preload("res://scripts/market_challenge.gd")
 const WORLD_CLOCK := preload("res://scripts/world_clock.gd")
 const NPC_SIMULATOR := preload("res://scripts/npc_schedule_simulator.gd")
+const MISSION_SERVICE := preload("res://scripts/mission_progress_service.gd")
 
 func _ready() -> void:
     var player := PLAYER_SCENE.instantiate()
@@ -23,6 +24,9 @@ func _ready() -> void:
     var npc_simulator := NPC_SIMULATOR.new()
     add_child(npc_simulator)
     npc_simulator.bind_clock(clock)
+
+    var mission_service := MISSION_SERVICE.new()
+    add_child(mission_service)
 
     var activity := MARKET_CHALLENGE.new()
     add_child(activity)
