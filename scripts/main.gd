@@ -11,6 +11,8 @@ const PROFILE_SETUP := preload("res://scripts/profile_setup_ui.gd")
 const ROLE_DASHBOARD := preload("res://scripts/role_dashboard.gd")
 const PROFILE_SERVICE := preload("res://scripts/player_profile_service.gd")
 const CURRICULUM_UI := preload("res://scripts/curriculum_gameplay_ui.gd")
+const GUIDE_NPC := preload("res://scripts/guide_npc.gd")
+const GUIDE_UI := preload("res://scripts/guide_interaction_ui.gd")
 
 func _ready() -> void:
     var district := DISTRICT_BUILDER.new()
