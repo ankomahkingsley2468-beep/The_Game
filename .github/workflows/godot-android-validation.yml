@@ -25,5 +25,7 @@ jobs:
         run: godot --headless --path . --script res://tests/test_content_catalogs.gd
       - name: Validate NPC daily schedule transitions
         run: godot --headless --path . --script res://tests/test_npc_schedule.gd
+      - name: Validate Asempa story chapters
+        run: godot --headless --path . --script res://tests/test_story_catalog.gd
       - name: Boot the game scene headlessly
         run: godot --headless --path . --quit-after 3
