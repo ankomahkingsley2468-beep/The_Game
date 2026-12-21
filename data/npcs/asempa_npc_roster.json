@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "district_id": "asempa_district",
+  "npcs": [
+    {
+      "id": "N01",
+      "name": "Ama Serwaa",
+      "occupation": "Community guide",
+      "home_or_work": "Welcome Square",
+      "daily_route": "07:00 home; 08:00 Welcome Square; 12:00 market walk; 16:00 Square; 18:00 home",
+      "purpose": "Greets players; map tutorial and district notices."
+    },
+    {
+      "id": "N02",
+      "name": "Mr. Kofi Mensah",
+      "occupation": "Headteacher",
+      "home_or_work": "School office",
+      "daily_route": "06:45 home; 07:15 school gate; 08:00 office/assembly; 12:30 classrooms; 15:30 school garden; 17:00 home",
+      "purpose": "Assigns school and community projects; encourages retry."
+    },
+    {
+      "id": "N03",
+      "name": "Esi Owusu",
+      "occupation": "Mathematics teacher",
+      "home_or_work": "School",
+      "daily_route": "07:00 home; 07:45 classroom; 10:00 library; 12:00 staff room; 14:00 garden; 16:00 home",
+      "purpose": "Gives contextual hints and introduces measurement/budget tasks."
+    },
+    {
+      "id": "N04",
+      "name": "Kojo Antwi",
+      "occupation": "Science and environment teacher",
+      "home_or_work": "School",
+      "daily_route": "07:00 home; 08:00 science room; 10:30 riverwalk; 13:00 school; 15:30 garden",
+      "purpose": "Runs nature and data missions."
+    },
+    {
+      "id": "N05",
+      "name": "Abena Boateng",
+      "occupation": "School librarian",
+      "home_or_work": "Library",
+      "daily_route": "07:30 home; 08:00 library; 12:00 assembly courtyard; 13:00 library; 16:00 home",
+      "purpose": "Provides reading clues, map references and learning resources."
+    },
+    {
+      "id": "N06",
+      "name": "Yaw Asare",
+      "occupation": "School caretaker",
+      "home_or_work": "School grounds",
+      "daily_route": "06:00 home; 06:30 school grounds; 09:00 workshop; 12:00 canteen; 15:30 gate; 17:00 home",
+      "purpose": "Maintains school objects; perimeter and area repair tasks."
+    },
+    {
+      "id": "N07",
+      "name": "Akosua Frimpong",
+      "occupation": "Canteen owner",
+      "home_or_work": "School canteen",
+      "daily_route": "06:30 home; 07:00 market; 08:00 canteen; 12:00 serving; 15:00 storage; 16:30 home",
+      "purpose": "Teaches quantities, fractions, unit prices and stock counting."
+    },
+    {
+      "id": "N08",
+      "name": "Nana Kwame",
+      "occupation": "Student peer and football captain",
+      "home_or_work": "School/residential",
+      "daily_route": "07:00 home; 07:45 school; 12:30 field; 15:30 sports park; 17:30 home",
+      "purpose": "Friendly sports statistics and teamwork companion."
+    },
+    {
+      "id": "N09",
+      "name": "Adjoa Nyarko",
+      "occupation": "Student peer and art-club organizer",
+      "home_or_work": "School/residential",
+      "daily_route": "07:15 home; 08:00 school; 12:30 art room; 15:00 Welcome Square; 17:00 home",
+      "purpose": "Map sketching, patterns and shapes."
+    },
+    {
+      "id": "N10",
+      "name": "Mr. Daniel Ofori",
+      "occupation": "Market coordinator",
+      "home_or_work": "Market office",
+      "daily_route": "06:00 home; 06:30 market office; 09:00 stall rounds; 13:00 storage; 16:00 market square; 17:00 home",
+      "purpose": "Coordinates market-day events and budget/data tasks."
+    },
+    {
+      "id": "N11",
+      "name": "Mansa Quaye",
+      "occupation": "Fruit and vegetable seller",
+      "home_or_work": "Market stall A",
+      "daily_route": "05:45 home; 06:15 farm collection; 07:00 stall A; 12:00 break; 13:00 stall; 17:00 home",
+      "purpose": "Weighs produce; mass, multiplication, change and comparison."
+    },
+    {
+      "id": "N12",
+      "name": "Kwesi Badu",
+      "occupation": "Provisions shopkeeper",
+      "home_or_work": "Market stall B",
+      "daily_route": "06:30 home; 07:00 shop; 12:30 supplier check; 13:00 shop; 18:00 home",
+      "purpose": "Unit price, stock, discounts and simple profit."
+    },
+    {
+      "id": "N13",
+      "name": "Efua Sarpong",
+      "occupation": "Cloth and craft seller",
+      "home_or_work": "Market stall C",
+      "daily_route": "07:00 home; 07:45 stall; 11:30 cloth supplier; 13:00 stall; 17:00 home",
+      "purpose": "Length, patterns, area and design measurement."
+    },
+    {
+      "id": "N14",
+      "name": "Ibrahim Sule",
+      "occupation": "Scale and measurement attendant",
+      "home_or_work": "Market weighing point",
+      "daily_route": "06:30 home; 07:00 weighing point; 12:00 market office; 13:00 weighing point; 16:00 home",
+      "purpose": "Calibrated scales, units and estimate-then-measure activities."
+    },
+    {
+      "id": "N15",
+      "name": "Akua Danso",
+      "occupation": "Market storekeeper",
+      "home_or_work": "Storage shed",
+      "daily_route": "06:00 home; 06:30 storage; 10:00 stalls; 13:00 inventory desk; 16:30 home",
+      "purpose": "Crates, inventory, tables, tally marks and stock arithmetic."
+    },
+    {
+      "id": "N16",
+      "name": "Kwaku Frimpong",
+      "occupation": "Trotro driver",
+      "home_or_work": "Transport junction",
+      "daily_route": "05:30 home; 06:00 depot; route loops 06:30–10:00; 10:30 rest; 12:00–17:00 route; 18:00 depot",
+      "purpose": "Safe authored route; stops, fare, timetable and elapsed time."
+    },
+    {
+      "id": "N17",
+      "name": "Maame Yaa",
+      "occupation": "Taxi driver",
+      "home_or_work": "Taxi stand",
+      "daily_route": "06:30 home; 07:00 taxi stand; short trip loops; 12:00 break; 13:00 stand; 17:00 home",
+      "purpose": "Safe passenger trips and route comparison."
+    },
+    {
+      "id": "N18",
+      "name": "Seth Agyeman",
+      "occupation": "School bus driver",
+      "home_or_work": "Depot",
+      "daily_route": "06:00 depot; 06:30 school route; 08:00 depot; 14:00 school; 15:00 route; 16:30 depot",
+      "purpose": "Fixed school route, safe stops, passenger counts and timetables."
+    },
+    {
+      "id": "N19",
+      "name": "Linda Appiah",
+      "occupation": "Transport dispatcher",
+      "home_or_work": "Junction kiosk",
+      "daily_route": "06:00 kiosk; 09:00 bus stop rounds; 12:00 timetable desk; 15:00 junction; 17:00 home",
+      "purpose": "Route board, delays and timetable-reading missions."
+    },
+    {
+      "id": "N20",
+      "name": "Yaw Boateng",
+      "occupation": "Farmer",
+      "home_or_work": "Greenfield Farm",
+      "daily_route": "05:30 home; 06:00 crop plots; 09:00 irrigation; 12:00 shed; 14:00 plots; 17:00 home",
+      "purpose": "Crop rows, planting quantities, area and harvest estimates."
+    },
+    {
+      "id": "N21",
+      "name": "Abena Kusi",
+      "occupation": "Irrigation and garden coordinator",
+      "home_or_work": "Farm",
+      "daily_route": "06:00 home; 06:30 irrigation channel; 09:30 school garden; 12:00 farm; 15:00 tool shed; 17:00 home",
+      "purpose": "Water measurement, time intervals and fair resource planning."
+    },
+    {
+      "id": "N22",
+      "name": "Michael Tetteh",
+      "occupation": "Produce delivery coordinator",
+      "home_or_work": "Farm/depot",
+      "daily_route": "06:00 depot; 07:00 farm collection; 09:00 market delivery; 12:00 depot; 14:00 school delivery; 16:00 home",
+      "purpose": "Crate counts, route plans, capacity and delivery records."
+    },
+    {
+      "id": "N23",
+      "name": "Josephine Addo",
+      "occupation": "Builder and site supervisor",
+      "home_or_work": "Builders' Yard",
+      "daily_route": "06:30 home; 07:00 yard; 09:00 pavilion site; 12:00 material store; 14:00 site; 17:00 home",
+      "purpose": "Safe pavilion construction; length, perimeter, area and materials."
+    },
+    {
+      "id": "N24",
+      "name": "Daniel Koomson",
+      "occupation": "Carpenter",
+      "home_or_work": "Builders' Yard",
+      "daily_route": "07:00 home; 07:30 workshop; 10:00 pavilion site; 12:00 workshop; 15:00 site; 17:00 home",
+      "purpose": "Measuring, shapes and pattern fitting."
+    },
+    {
+      "id": "N25",
+      "name": "Mary Amponsah",
+      "occupation": "Sports coach",
+      "home_or_work": "Sports Park",
+      "daily_route": "06:00 home; 06:30 track; 08:00 school; 12:00 sports park; 16:00 practice; 18:00 home",
+      "purpose": "Optional races and team challenges; time, score, averages and probability."
+    },
+    {
+      "id": "N26",
+      "name": "Emmanuel Osei",
+      "occupation": "Scorekeeper and equipment steward",
+      "home_or_work": "Sports Park",
+      "daily_route": "07:00 home; 07:30 equipment store; 09:00 field; 12:00 scoreboard; 15:00 field; 17:00 home",
+      "purpose": "Scores, equipment counts, tables and graphs."
+    },
+    {
+      "id": "N27",
+      "name": "Nurse Akua Mensimah",
+      "occupation": "Community health educator",
+      "home_or_work": "Clinic",
+      "daily_route": "07:00 home; 07:30 clinic; 12:00 community centre; 13:00 clinic; 16:30 home",
+      "purpose": "General age-appropriate health education; no diagnosis or treatment gameplay."
+    },
+    {
+      "id": "N28",
+      "name": "Peter Nartey",
+      "occupation": "Community project coordinator",
+      "home_or_work": "Help Centre",
+      "daily_route": "07:00 home; 08:00 Help Centre; 10:00 Welcome Square; 13:00 pavilion site; 16:00 Help Centre; 17:00 home",
+      "purpose": "Volunteer counts, budgets and community project progress."
+    },
+    {
+      "id": "N29",
+      "name": "Afia Sika",
+      "occupation": "Nature volunteer",
+      "home_or_work": "Riverwalk",
+      "daily_route": "06:00 home; 06:30 riverwalk; 09:00 school visit; 12:00 riverwalk; 15:00 community centre; 17:00 home",
+      "purpose": "Clean-up, sorting and environmental data missions."
+    },
+    {
+      "id": "N30",
+      "name": "Uncle Yaw",
+      "occupation": "Repair and bicycle shop owner",
+      "home_or_work": "Residential Crescent",
+      "daily_route": "07:00 home; 07:30 shop; 12:00 market supplier; 13:00 shop; 17:00 home",
+      "purpose": "Bicycle/community repairs; parts counts, simple costs and safe route checks."
+    }
+  ]
+}
