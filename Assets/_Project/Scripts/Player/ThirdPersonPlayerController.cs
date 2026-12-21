@@ -24,6 +24,17 @@ namespace UltimateMathsAdventure
             if (cameraTransform == null && Camera.main != null) cameraTransform = Camera.main.transform;
         }
 
+        private void Start()
+        {
+            if (LocalSaveService.TryLoad(out LocalGameSave save))
+            {
+                controller.enabled = false;
+                transform.position = new Vector3(save.playerX, save.playerY, save.playerZ);
+                controller.enabled = true;
+                StatusMessage = "Welcome back, " + save.profileName + ". Your local progress was restored.";
+            }
+        }
+
         private void Update()
         {
             Vector2 input = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
@@ -79,6 +90,11 @@ namespace UltimateMathsAdventure
             if (GUI.Button(new Rect(margin + 2*w, bottom, w, h), "▶")) SetTouchMove(new Vector2(1, 0));
             if (GUI.Button(new Rect(Screen.width - 190, Screen.height - 84, 82, 58), "JUMP")) RequestJump();
             if (GUI.Button(new Rect(Screen.width - 100, Screen.height - 84, 82, 58), "TALK")) Interact();
+            if (GUI.Button(new Rect(Screen.width - 190, 12, 82, 42), "SAVE"))
+            {
+                LocalSaveService.Save(transform, "Learner");
+                StatusMessage = "Progress saved on this device.";
+            }
             if (Event.current.type == EventType.MouseUp) SetTouchMove(Vector2.zero);
             GUI.Box(new Rect(12, 12, Mathf.Min(Screen.width - 24, 520), 58), StatusMessage);
         }
