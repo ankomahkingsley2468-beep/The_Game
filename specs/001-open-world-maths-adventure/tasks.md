@@ -112,3 +112,10 @@
 
 ## Completion definition
 The project is not complete until all required tasks are evidenced, the acceptance criteria in `spec.md` pass, Spec Kit convergence reports no remaining required tasks, and the Android release candidate has been installed and exercised on the declared supported devices.
+
+
+## K. Additional Android performance engineering
+- [ ] T089 Evaluate ADPF/device thermal signals and implement graceful quality/workload scaling where supported.
+- [ ] T090 Evaluate memory-pressure notifications and implement safe cache/pool trimming.
+- [ ] T091 Verify optimized frame pacing and capture Perfetto/Android GPU Inspector evidence for representative scenes.
+- [ ] T092 Run sustained-session tests and verify adaptive quality does not oscillate or corrupt simulation/save state.
