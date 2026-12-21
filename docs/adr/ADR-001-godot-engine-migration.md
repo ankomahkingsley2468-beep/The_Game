@@ -9,7 +9,7 @@
 The Unity implementation is blocked by the need for a Unity licence activation file in hosted CI. The project owner explicitly selected Godot 4 to avoid that dependency and authorized migration while preserving all approved game requirements.
 
 ## Decision
-Use Godot 4.8 stable with GDScript as the primary runtime language. Target Android first, use offline-first architecture, and validate Mobile and Compatibility rendering on representative devices. Do not make the game depend on C#/.NET Android support.
+Use Godot 4.8.0 stable (release tag 4.8-stable) with GDScript as the primary runtime language. Target Android first, use offline-first architecture, and validate Mobile and Compatibility rendering on representative devices. Do not make the game depend on C#/.NET Android support.
 
 ## Preservation requirements
 Preserve the approved Android-first third-person open-world adventure; photorealistic-but-scalable art direction; Basic 4–6 curriculum with 15 levels each; school/family/student/teacher profiles; Living World Simulation; Dynamic Story Universe; 30 named NPC identities and intended occupations/schedules; practical story-based maths; offline gameplay and saves; region streaming; accessibility; age-appropriate non-violent play; and performance targets of 30 FPS baseline and 60 FPS on capable devices.
