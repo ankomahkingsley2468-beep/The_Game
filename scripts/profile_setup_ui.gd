@@ -80,7 +80,6 @@ func _create_profile() -> void:
     var grade := grades[_grade_select.selected]
     var result: Error = PROFILE_SERVICE.create_profile(_name_input.text, role, grade)
     if result == OK:
-        get_child(0).queue_free()
-        get_child(0).queue_free()
+        queue_free()
     else:
         _status.text = "Please enter a display name with 2–24 characters."
