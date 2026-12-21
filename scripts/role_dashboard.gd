@@ -33,10 +33,15 @@ func _build_dashboard(profile: Dictionary) -> void:
     column.add_child(detail)
 
     var save_data := SAVE_SERVICE.load_game()
-    var completed := bool(save_data.get("market_activity_complete", false))
+    var completed_ids: Variant = save_data.get("completed_level_ids", [])
+    var completed_count := completed_ids.size() if typeof(completed_ids) == TYPE_ARRAY else 0
     var progress := Label.new()
-    progress.text = "Market activity: " + ("Complete" if completed else "Not completed")
+    progress.text = "Maths lessons: " + str(completed_count) + "/15"
     column.add_child(progress)
+    var market_complete := bool(save_data.get("market_activity_complete", false))
+    var market_progress := Label.new()
+    market_progress.text = "Market activity: " + ("Complete" if market_complete else "Not completed")
+    column.add_child(market_progress)
 
     var offline_note := Label.new()
     offline_note.text = "Your progress is stored on this device."
