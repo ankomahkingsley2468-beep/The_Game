@@ -16,6 +16,8 @@ namespace UltimateMathsAdventure
         private Vector2 touchMove;
         private bool jumpRequested;
         private bool runHeld;
+        private Interactable activeChallenge;
+        private string answerInput = "";
         public string StatusMessage { get; private set; } = "Welcome to Asempa District. Explore and meet the community.";
 
         private void Awake()
@@ -74,7 +76,12 @@ namespace UltimateMathsAdventure
             if (Physics.SphereCast(origin, 0.35f, transform.forward, out RaycastHit hit, 2.6f))
             {
                 Interactable item = hit.collider.GetComponentInParent<Interactable>();
-                if (item != null) StatusMessage = item.Interact();
+                if (item != null)
+                {
+                    activeChallenge = item;
+                    answerInput = "";
+                    StatusMessage = item.Interact();
+                }
                 else StatusMessage = "There is nothing to interact with here.";
             }
             else StatusMessage = "Move closer to a person or activity to interact.";
@@ -98,6 +105,20 @@ namespace UltimateMathsAdventure
                 StatusMessage = "Progress saved on this device.";
             }
             GUI.Box(new Rect(12, 12, Mathf.Min(Screen.width - 24, 520), 58), StatusMessage);
+            if (activeChallenge != null && !activeChallenge.Completed)
+            {
+                float panelWidth = Mathf.Min(430, Screen.width - 32);
+                Rect panel = new Rect((Screen.width - panelWidth) * 0.5f, Screen.height * 0.25f, panelWidth, 190);
+                GUI.Box(panel, activeChallenge.DisplayName);
+                GUI.Label(new Rect(panel.x + 12, panel.y + 34, panel.width - 24, 62), activeChallenge.Challenge);
+                answerInput = GUI.TextField(new Rect(panel.x + 12, panel.y + 102, panel.width - 24, 32), answerInput);
+                if (GUI.Button(new Rect(panel.x + 12, panel.y + 142, panel.width - 24, 36), "CHECK ANSWER"))
+                {
+                    bool correct = activeChallenge.TrySubmitAnswer(answerInput, out string feedback);
+                    StatusMessage = feedback;
+                    if (correct) activeChallenge = null;
+                }
+            }
         }
     }
 }
