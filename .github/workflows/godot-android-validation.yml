@@ -1,0 +1,23 @@
+name: Godot Android Validation
+
+on:
+  push:
+    branches:
+      - feature/ultimate-maths-adventure-godot
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Validate Godot project and scripts
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.8
+          use-dotnet: false
+      - name: Import project
+        run: godot --headless --editor --path . --quit
+      - name: Run maths validator smoke tests
+        run: godot --headless --path . --script res://tests/test_math_validator.gd
