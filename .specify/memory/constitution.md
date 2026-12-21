@@ -2,7 +2,7 @@
 
 **Status:** Approved project baseline  
 **Platform:** Android-first  
-**Engine:** Unity 6 LTS  
+**Engine:** Unity 6.7 LTS (exact patch pinned before project creation)  
 **Rendering:** Universal Render Pipeline (URP)  
 **Architecture:** Modular, offline-first, streamed open world
 
@@ -39,7 +39,10 @@ Track provenance and licenses for code, models, textures, animations, audio, fon
 ## 11. Spec-driven development
 Use GitHub Spec Kit artifacts and workflow: constitution → specify → clarify → plan → checklist → tasks → analyze → implement → converge. Repeat implement/converge until the spec is satisfied. Update artifacts when scope changes.
 
-## 12. Source-control and release safeguards
+## 12. Master design blueprint is binding
+The complete world, engine, programming-language, performance, vehicle, NPC roster/schedules, story, mathematics, UI, persistence, testing and release design is governed by `specs/001-open-world-maths-adventure/MASTER_GAME_DESIGN.md`. Read it before implementation. Its roster and requirements are binding unless the user approves a versioned amendment. Never claim unbuilt or untested features are complete.
+
+## 13. Source-control and release safeguards
 Work on feature branches. Do not merge to main, publish a release, or distribute a release APK/AAB without explicit user approval. Never represent a design document, placeholder scene, editor-only prototype or untested build as a complete playable game.
 
 ## Governance
