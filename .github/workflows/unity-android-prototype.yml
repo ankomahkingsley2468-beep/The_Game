@@ -1,0 +1,50 @@
+name: Unity Android Prototype
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/ultimate-maths-adventure-foundation
+    paths:
+      - 'Assets/**'
+      - 'Packages/**'
+      - 'ProjectSettings/**'
+      - '.github/workflows/unity-android-prototype.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build-android:
+    name: Build Android development APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+    steps:
+      - name: Check required Unity license
+        if: env.UNITY_LICENSE == ''
+        run: |
+          echo "::error::Unity build is blocked because the repository secret UNITY_LICENSE is not configured."
+          echo "Add a valid Unity Personal/Organization license activation file as the UNITY_LICENSE repository secret, then rerun this workflow."
+          exit 1
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Build Android APK with Unity
+        if: env.UNITY_LICENSE != ''
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        with:
+          unityVersion: 6000.6.12f1
+          targetPlatform: Android
+          buildMethod: UltimateMathsAdventure.Editor.AndroidBuild.BuildAndroidPrototype
+          allowDirtyBuild: true
+      - name: Upload prototype APK
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: UltimateMathsAdventure-Android-Prototype
+          path: Builds/Android/UltimateMathsAdventure-Prototype.apk
+          if-no-files-found: error
+          retention-days: 14
