@@ -1,0 +1,12 @@
+{
+  "name": "UltimateMathsAdventure.Tests",
+  "references": [
+    "UltimateMathsAdventure.Runtime"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}
