@@ -3,6 +3,8 @@ extends Node3D
 const PLAYER_SCENE := preload("res://scenes/player.tscn")
 const MOBILE_CONTROLS := preload("res://scripts/mobile_controls.gd")
 const MARKET_CHALLENGE := preload("res://scripts/market_challenge.gd")
+const WORLD_CLOCK := preload("res://scripts/world_clock.gd")
+const NPC_SIMULATOR := preload("res://scripts/npc_schedule_simulator.gd")
 
 func _ready() -> void:
     var player := PLAYER_SCENE.instantiate()
@@ -15,6 +17,12 @@ func _ready() -> void:
     controls.run_changed.connect(player.set_run)
     controls.jump_requested.connect(player.request_jump)
     controls.camera_dragged.connect(player.orbit_camera)
+
+    var clock := WORLD_CLOCK.new()
+    add_child(clock)
+    var npc_simulator := NPC_SIMULATOR.new()
+    add_child(npc_simulator)
+    npc_simulator.bind_clock(clock)
 
     var activity := MARKET_CHALLENGE.new()
     add_child(activity)
