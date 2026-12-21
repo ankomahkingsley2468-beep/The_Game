@@ -1,9 +1,13 @@
 # Implementation Plan: Ultimate Maths Adventure
 
-## 1. Technical context
+## 1. Governing design source
+
+Read `MASTER_GAME_DESIGN.md` before implementation. It is the binding detailed design for the first district, 30 named NPCs and schedules, transport, story chapters, curriculum, architecture, graphics, performance and test/release gates. Changes require an approved ADR.
+
+## 2. Technical context
 
 - Platform: Android-first.
-- Engine: Unity 6 LTS (pin exact editor patch after environment verification).
+- Engine: Unity 6.7 LTS (pin exact verified 6000.6.x editor patch before project creation).
 - Rendering: Universal Render Pipeline.
 - Language: C#.
 - Art authoring: Blender plus properly licensed/original assets.
@@ -15,7 +19,7 @@
 - Testing: Unity Test Framework (EditMode/PlayMode), Android build smoke tests and physical-device profiling.
 - Source control: GitHub feature branches; no direct main changes.
 
-## 2. Architectural boundaries
+## 3. Architectural boundaries
 
 1. **Bootstrap/Core:** app lifecycle, service registration, configuration, event contracts.
 2. **Player:** input abstraction, character motor, camera, animation, interaction and inventory.
@@ -31,7 +35,7 @@
 
 Dependencies point inward through interfaces; gameplay modules must not directly depend on UI scene objects or remote services.
 
-## 3. Scene and content strategy
+## 4. Scene and content strategy
 
 - Boot scene initializes configuration and local save validation.
 - Main menu/profile selection scene.
@@ -42,15 +46,15 @@ Dependencies point inward through interfaces; gameplay modules must not directly
 - Use async loading, loading gates, cancellation and rollback on failure.
 - Pool frequently spawned NPC props, effects and UI elements.
 
-## 4. Simulation design
+## 5. Simulation design
 
 Use a fixed-step or scheduled simulation clock independent of render FPS. Nearby NPCs use detailed state machines and navigation; medium-distance NPCs use simplified schedule transitions; distant NPCs update only on meaningful time/event boundaries. Persist stable identifiers and compact state, not Unity object references.
 
-## 5. Mission and learning design
+## 6. Mission and learning design
 
 Mission definitions are data-driven. Objectives expose explicit states (Locked, Available, Active, Completed, Failed/Abandoned where appropriate). Math tasks reference a versioned question definition and deterministic validator. Store attempts, hints used, answer result, topic and elapsed time without collecting unnecessary personal data.
 
-## 6. Save design
+## 7. Save design
 
 - Stable profile and entity IDs.
 - Versioned schema with migration tests.
@@ -61,7 +65,7 @@ Mission definitions are data-driven. Objectives expose explicit states (Locked, 
 - Recovery flow that preserves last known-good save.
 - Never store credentials or API secrets in client assets.
 
-## 7. Android graphics/performance plan
+## 8. Android graphics/performance plan
 
 - URP quality tiers and device capability detection.
 - ASTC/ETC2 texture import profiles selected by supported GPU families.
@@ -72,7 +76,7 @@ Mission definitions are data-driven. Objectives expose explicit states (Locked, 
 - Profile on real devices during active gameplay and sustained sessions; use Unity Profiler, Android GPU Inspector/Perfetto and Android thermal/performance guidance.
 - Initial acceptance target is stable 30 FPS on the agreed minimum device; 60 FPS is a capability-tier target, not a universal promise.
 
-## 8. Testing strategy
+## 9. Testing strategy
 
 - EditMode unit tests: math, curriculum data, mission transitions, schedules, save schema and migrations.
 - PlayMode tests: movement, interaction, NPC routines, region streaming, mission completion and scene lifecycle.
@@ -82,7 +86,7 @@ Mission definitions are data-driven. Objectives expose explicit states (Locked, 
 - Regression suite required after each phase.
 - Store test evidence and device/build identifiers; do not infer physical-device success from Editor tests.
 
-## 9. Development sequence
+## 10. Development sequence
 
 A. Repository/Spec Kit foundation and Unity environment validation.  
 B. Player vertical slice.  
@@ -95,7 +99,7 @@ H. Profiles and dashboards.
 I. Expanded simulation and content.  
 J. Optimization, accessibility, QA and release candidate.
 
-## 10. Release and repository safeguards
+## 11. Release and repository safeguards
 
 - All work stays on feature branches until explicit approval.
 - CI validates source structure and available automated tests.
@@ -103,7 +107,7 @@ J. Optimization, accessibility, QA and release candidate.
 - No release signing, tag, store upload, merge to main or public release without explicit authorization.
 - Build artifacts are release candidates only after test evidence and user approval.
 
-## 11. Decisions requiring validation, not assumptions
+## 12. Decisions requiring validation, not assumptions
 
 - Exact Unity 6 LTS patch and compatible package versions.
 - Minimum supported Android version and device performance tier.
@@ -113,7 +117,7 @@ J. Optimization, accessibility, QA and release candidate.
 - Whether teacher/family synchronization is included in first release or a later optional feature.
 
 
-## 12. Additional Android performance practices from current platform guidance
+## 13. Additional Android performance practices from current platform guidance
 
 - Evaluate Android Dynamic Performance Framework (ADPF) integration for supported devices so quality/workload can respond to thermal and performance hints; use safe fallbacks where unavailable.
 - Evaluate Android Memory Advice API or equivalent memory-pressure signals to trim caches, reduce pooled objects and avoid out-of-memory termination.
