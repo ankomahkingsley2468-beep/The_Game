@@ -7,6 +7,7 @@ const WORLD_CLOCK := preload("res://scripts/world_clock.gd")
 const NPC_SIMULATOR := preload("res://scripts/npc_schedule_simulator.gd")
 const MISSION_SERVICE := preload("res://scripts/mission_progress_service.gd")
 const DISTRICT_BUILDER := preload("res://scripts/asempa_district_blockout.gd")
+const PROFILE_SETUP := preload("res://scripts/profile_setup_ui.gd")
 
 func _ready() -> void:
     var district := DISTRICT_BUILDER.new()
@@ -31,6 +32,9 @@ func _ready() -> void:
 
     var mission_service := MISSION_SERVICE.new()
     add_child(mission_service)
+
+    var profile_setup := PROFILE_SETUP.new()
+    add_child(profile_setup)
 
     var activity := MARKET_CHALLENGE.new()
     add_child(activity)
