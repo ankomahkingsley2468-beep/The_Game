@@ -13,6 +13,9 @@ const PROFILE_SERVICE := preload("res://scripts/player_profile_service.gd")
 const CURRICULUM_UI := preload("res://scripts/curriculum_gameplay_ui.gd")
 const GUIDE_NPC := preload("res://scripts/guide_npc.gd")
 const GUIDE_UI := preload("res://scripts/guide_interaction_ui.gd")
+const SAVE_SERVICE := preload("res://scripts/local_save_service.gd")
+
+var _world_clock: Node
 
 func _ready() -> void:
     var district := DISTRICT_BUILDER.new()
@@ -31,6 +34,15 @@ func _ready() -> void:
 
     var clock := WORLD_CLOCK.new()
     add_child(clock)
+    _world_clock = clock
+    var saved_session := SAVE_SERVICE.load_game()
+    if typeof(saved_session.get("world_clock", {})) == TYPE_DICTIONARY:
+        clock.load_save_data(saved_session.get("world_clock", {}))
+    var autosave := Timer.new()
+    autosave.wait_time = 60.0
+    autosave.autostart = true
+    add_child(autosave)
+    autosave.timeout.connect(_save_session)
     var npc_simulator := NPC_SIMULATOR.new()
     add_child(npc_simulator)
     npc_simulator.bind_clock(clock)
@@ -54,3 +66,14 @@ func _ready() -> void:
 
     var curriculum_ui := CURRICULUM_UI.new()
     add_child(curriculum_ui)
+
+func _notification(what: int) -> void:
+    if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_WM_CLOSE_REQUEST:
+        _save_session()
+
+func _save_session() -> void:
+    if not is_instance_valid(_world_clock):
+        return
+    var save_data := SAVE_SERVICE.load_game()
+    save_data["world_clock"] = _world_clock.to_save_data()
+    SAVE_SERVICE.save_game(save_data)
