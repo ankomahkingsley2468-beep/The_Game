@@ -29,5 +29,7 @@ jobs:
         run: godot --headless --path . --script res://tests/test_story_catalog.gd
       - name: Validate local profile creation and persistence
         run: godot --headless --path . --script res://tests/test_profile_service.gd
+      - name: Validate core local services
+        run: godot --headless --path . --script res://tests/test_core_services.gd
       - name: Boot the game scene headlessly
         run: godot --headless --path . --quit-after 3
