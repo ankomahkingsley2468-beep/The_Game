@@ -30,6 +30,16 @@ jobs:
           exit 1
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Run EditMode tests
+        if: env.UNITY_LICENSE != ''
+        uses: game-ci/unity-test-runner@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        with:
+          unityVersion: 6000.6.12f1
+          testMode: editmode
+          artifactsPath: artifacts
+          checkName: Unity EditMode Tests
       - name: Build Android APK with Unity
         if: env.UNITY_LICENSE != ''
         uses: game-ci/unity-builder@v4
