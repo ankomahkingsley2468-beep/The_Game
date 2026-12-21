@@ -3,7 +3,7 @@
 **Document status:** Governing design baseline for implementation  
 **Project:** Ultimate Maths Adventure  
 **Target:** Android-first, offline-first, third-person 3D educational open-world life adventure  
-**Engine baseline:** Unity 6.7 LTS, pinned to an exact verified editor patch before project creation  
+**Engine baseline:** Unity 6.7 LTS, exact editor version 6000.6.12f1 (changeset ab2f669eaf9f)  
 **Rendering:** Universal Render Pipeline (URP)  
 **Primary runtime language:** C#  
 **Design rule:** This document is authoritative unless the user explicitly approves a recorded amendment.
@@ -55,7 +55,7 @@ No mandatory timed pressure for ordinary learning. Optional timed challenges mus
 
 ### 2.1 Engine: Unity 6.7 LTS + URP
 
-Use Unity 6.7 LTS as the current production baseline because it is the available Unity 6 long-term-support release at the time of this specification. Pin the exact patch (for example, the newest verified 6000.6.x patch available when the project environment is provisioned); do not float to an untested editor version. LTS is selected for a stable production foundation, not because an engine version alone guarantees speed.
+Use Unity 6.7 LTS as the current production baseline because it is the available Unity 6 long-term-support release at the time of this specification. Pin the exact patch (for example, the 6000.6.12f1 (changeset ab2f669eaf9f), the pinned project baseline); do not float to an untested editor version. LTS is selected for a stable production foundation, not because an engine version alone guarantees speed.
 
 URP is mandatory for the Android-first rendering path. Do not use HDRP for the Android game. Create separate quality tiers and verify each feature on the actual GPU families in the device matrix. Newer Unity 6.7 rendering features such as Surface Cache GI or Neural Texture Compression may be evaluated as optional high-tier capabilities only after compatibility, memory and frame-time tests; the baseline must not depend on them.
 
