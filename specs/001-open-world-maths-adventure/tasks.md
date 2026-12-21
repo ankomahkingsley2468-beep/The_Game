@@ -123,7 +123,7 @@ The project is not complete until all required tasks are evidenced, the acceptan
 
 ## L. Master design implementation and content validation
 - [ ] T093 Read and reconcile the Master Game Design Blueprint against the constitution, specification and implementation plan; record any contradiction as an ADR before coding.
-- [ ] T094 Pin and document the exact Unity 6.7 LTS editor patch, Android toolchain and compatible package versions; verify a clean reproducible project open.
+- [ ] T094 Pin and document Unity 6000.6.12f1 and the compatible Android toolchain, Android toolchain and compatible package versions; verify a clean reproducible project open.
 - [ ] T095 Survey and select minimum, mid-tier and high-tier Android test devices; record hardware/OS requirements and baseline profiling scenes.
 - [ ] T096 Create the Asempa District world map, region-cell layout, navigation graph, spawn points and memory estimates.
 - [ ] T097 Create validated data schemas and unique IDs for the 30 canonical NPCs in MASTER_GAME_DESIGN.md.
@@ -141,7 +141,7 @@ The project is not complete until all required tasks are evidenced, the acceptan
 
 
 ## M. First playable prototype implementation and verification
-- [ ] T109 Add the pinned Unity 6.7.12f1 project scaffold and compatible URP/Test Framework dependencies.
+- [ ] T109 Add the pinned Unity 6000.6.12f1 project scaffold and compatible URP/Test Framework dependencies.
 - [ ] T110 Implement and verify automated URP asset creation and assignment for all quality levels.
 - [ ] T111 Implement third-person player movement, camera follow/orbit, Android touch controls and interaction feedback.
 - [ ] T112 Implement the canonical 30-NPC data roster and prototype schedule-driven movement with stable NPC IDs.
