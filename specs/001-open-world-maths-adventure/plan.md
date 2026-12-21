@@ -111,3 +111,14 @@ J. Optimization, accessibility, QA and release candidate.
 - Region size, memory budgets and target device baseline.
 - Final asset pipeline and license audit.
 - Whether teacher/family synchronization is included in first release or a later optional feature.
+
+
+## 12. Additional Android performance practices from current platform guidance
+
+- Evaluate Android Dynamic Performance Framework (ADPF) integration for supported devices so quality/workload can respond to thermal and performance hints; use safe fallbacks where unavailable.
+- Evaluate Android Memory Advice API or equivalent memory-pressure signals to trim caches, reduce pooled objects and avoid out-of-memory termination.
+- Enable and verify optimized Android frame pacing; validate actual frame-time consistency rather than relying only on average FPS.
+- Use Perfetto/system tracing and Android GPU Inspector for frame-level CPU/GPU/memory investigations.
+- Consider Android Performance Tuner only if a future Google Play distribution path is selected and its telemetry/privacy requirements are approved; it is not a prerequisite for offline gameplay.
+- Use long-session tests because mobile devices may throttle after sustained load. Add adaptive quality steps (shadow distance, foliage density, render scale, effects and simulation distance) with hysteresis to avoid rapid oscillation.
+- Keep the initial world region art-directed and dense, while using region streaming, LOD, occlusion, instancing, baked lighting and asset budgets to control cost. Prefer authored detail and strong composition over indiscriminate polygon/texture growth.
