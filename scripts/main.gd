@@ -8,6 +8,7 @@ const NPC_SIMULATOR := preload("res://scripts/npc_schedule_simulator.gd")
 const MISSION_SERVICE := preload("res://scripts/mission_progress_service.gd")
 const DISTRICT_BUILDER := preload("res://scripts/asempa_district_blockout.gd")
 const PROFILE_SETUP := preload("res://scripts/profile_setup_ui.gd")
+const ROLE_DASHBOARD := preload("res://scripts/role_dashboard.gd")
 
 func _ready() -> void:
     var district := DISTRICT_BUILDER.new()
@@ -35,6 +36,14 @@ func _ready() -> void:
 
     var profile_setup := PROFILE_SETUP.new()
     add_child(profile_setup)
+    if not profile_setup.PROFILE_SERVICE.get_profile().is_empty():
+        var dashboard := ROLE_DASHBOARD.new()
+        add_child(dashboard)
+    else:
+        profile_setup.profile_created.connect(func():
+            var dashboard := ROLE_DASHBOARD.new()
+            add_child(dashboard)
+        )
 
     var activity := MARKET_CHALLENGE.new()
     add_child(activity)
