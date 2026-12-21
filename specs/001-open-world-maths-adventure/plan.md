@@ -7,7 +7,7 @@ Read `MASTER_GAME_DESIGN.md` before implementation. It is the binding detailed d
 ## 2. Technical context
 
 - Platform: Android-first.
-- Engine: Unity 6.7 LTS (pin exact verified 6000.6.x editor patch before project creation).
+- Engine: Unity 6.7 LTS (pin exact verified editor version 6000.6.12f1 (changeset ab2f669eaf9f) before project creation).
 - Rendering: Universal Render Pipeline.
 - Language: C#.
 - Art authoring: Blender plus properly licensed/original assets.
