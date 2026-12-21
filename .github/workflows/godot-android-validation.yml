@@ -33,5 +33,7 @@ jobs:
         run: godot --headless --path . --script res://tests/test_core_services.gd
       - name: Validate mission progression and unlocks
         run: godot --headless --path . --script res://tests/test_mission_progress.gd
+      - name: Validate local save recovery
+        run: godot --headless --path . --script res://tests/test_save_recovery.gd
       - name: Boot the game scene headlessly
         run: godot --headless --path . --quit-after 3
