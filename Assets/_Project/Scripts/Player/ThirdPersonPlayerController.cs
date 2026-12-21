@@ -84,10 +84,12 @@ namespace UltimateMathsAdventure
         {
             const int w = 74, h = 58, margin = 18;
             float bottom = Screen.height - h - margin;
-            if (GUI.Button(new Rect(margin + w, bottom - h - 8, w, h), "▲")) SetTouchMove(new Vector2(0, 1));
-            if (GUI.Button(new Rect(margin + w, bottom + 2, w, h), "▼")) SetTouchMove(new Vector2(0, -1));
-            if (GUI.Button(new Rect(margin, bottom, w, h), "◀")) SetTouchMove(new Vector2(-1, 0));
-            if (GUI.Button(new Rect(margin + 2*w, bottom, w, h), "▶")) SetTouchMove(new Vector2(1, 0));
+            Vector2 pressed = Vector2.zero;
+            if (GUI.RepeatButton(new Rect(margin + w, bottom - h - 8, w, h), "▲")) pressed.y += 1;
+            if (GUI.RepeatButton(new Rect(margin + w, bottom + 2, w, h), "▼")) pressed.y -= 1;
+            if (GUI.RepeatButton(new Rect(margin, bottom, w, h), "◀")) pressed.x -= 1;
+            if (GUI.RepeatButton(new Rect(margin + 2*w, bottom, w, h), "▶")) pressed.x += 1;
+            SetTouchMove(pressed);
             if (GUI.Button(new Rect(Screen.width - 190, Screen.height - 84, 82, 58), "JUMP")) RequestJump();
             if (GUI.Button(new Rect(Screen.width - 100, Screen.height - 84, 82, 58), "TALK")) Interact();
             if (GUI.Button(new Rect(Screen.width - 190, 12, 82, 42), "SAVE"))
@@ -95,7 +97,6 @@ namespace UltimateMathsAdventure
                 LocalSaveService.Save(transform, "Learner");
                 StatusMessage = "Progress saved on this device.";
             }
-            if (Event.current.type == EventType.MouseUp) SetTouchMove(Vector2.zero);
             GUI.Box(new Rect(12, 12, Mathf.Min(Screen.width - 24, 520), 58), StatusMessage);
         }
     }
