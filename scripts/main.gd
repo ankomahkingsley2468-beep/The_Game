@@ -10,6 +10,7 @@ const DISTRICT_BUILDER := preload("res://scripts/asempa_district_blockout.gd")
 const PROFILE_SETUP := preload("res://scripts/profile_setup_ui.gd")
 const ROLE_DASHBOARD := preload("res://scripts/role_dashboard.gd")
 const PROFILE_SERVICE := preload("res://scripts/player_profile_service.gd")
+const CURRICULUM_UI := preload("res://scripts/curriculum_gameplay_ui.gd")
 
 func _ready() -> void:
     var district := DISTRICT_BUILDER.new()
@@ -48,3 +49,6 @@ func _ready() -> void:
 
     var activity := MARKET_CHALLENGE.new()
     add_child(activity)
+
+    var curriculum_ui := CURRICULUM_UI.new()
+    add_child(curriculum_ui)
