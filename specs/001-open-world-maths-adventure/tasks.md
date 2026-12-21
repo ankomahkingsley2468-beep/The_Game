@@ -119,3 +119,22 @@ The project is not complete until all required tasks are evidenced, the acceptan
 - [ ] T090 Evaluate memory-pressure notifications and implement safe cache/pool trimming.
 - [ ] T091 Verify optimized frame pacing and capture Perfetto/Android GPU Inspector evidence for representative scenes.
 - [ ] T092 Run sustained-session tests and verify adaptive quality does not oscillate or corrupt simulation/save state.
+
+
+## L. Master design implementation and content validation
+- [ ] T093 Read and reconcile the Master Game Design Blueprint against the constitution, specification and implementation plan; record any contradiction as an ADR before coding.
+- [ ] T094 Pin and document the exact Unity 6.7 LTS editor patch, Android toolchain and compatible package versions; verify a clean reproducible project open.
+- [ ] T095 Survey and select minimum, mid-tier and high-tier Android test devices; record hardware/OS requirements and baseline profiling scenes.
+- [ ] T096 Create the Asempa District world map, region-cell layout, navigation graph, spawn points and memory estimates.
+- [ ] T097 Create validated data schemas and unique IDs for the 30 canonical NPCs in MASTER_GAME_DESIGN.md.
+- [ ] T098 Author, validate and test the 30 NPC daily schedules, route destinations, fallback states and mission interruption rules.
+- [ ] T099 Implement NPC simulation tiers, concurrency caps, deterministic scheduling and safe navigation recovery.
+- [ ] T100 Author NPC dialogue graphs, character sheets, role props, relationship flags and significant-event memory rules.
+- [ ] T101 Create vehicle route and stop data for trotro, taxi, school bus, delivery van, farm utility vehicle and bicycles; test safe route state transitions.
+- [ ] T102 Create main-story chapter data for The Asempa Community Project and test mission prerequisites, branches, rewards and save/resume.
+- [ ] T103 Create and validate the 45 Basic 4–6 level records against the approved level template and curriculum-review checklist.
+- [ ] T104 Produce original visual target boards and asset budgets for each district location, the player, NPC cast, vehicles and UI.
+- [ ] T105 Establish asset provenance/license records and validate imported asset size, texture, mesh, LOD and platform settings.
+- [ ] T106 Implement Performance/Balanced/High quality tiers and profile adaptive quality behaviour on the device matrix.
+- [ ] T107 Verify every required HUD/menu control through automated or documented manual interaction tests.
+- [ ] T108 Complete the blueprint's offline, persistence, NPC, mission, curriculum, accessibility, performance and release acceptance matrix.
