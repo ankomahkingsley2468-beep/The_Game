@@ -138,3 +138,18 @@ The project is not complete until all required tasks are evidenced, the acceptan
 - [ ] T106 Implement Performance/Balanced/High quality tiers and profile adaptive quality behaviour on the device matrix.
 - [ ] T107 Verify every required HUD/menu control through automated or documented manual interaction tests.
 - [ ] T108 Complete the blueprint's offline, persistence, NPC, mission, curriculum, accessibility, performance and release acceptance matrix.
+
+
+## M. First playable prototype implementation and verification
+- [ ] T109 Add the pinned Unity 6.7.12f1 project scaffold and compatible URP/Test Framework dependencies.
+- [ ] T110 Implement and verify automated URP asset creation and assignment for all quality levels.
+- [ ] T111 Implement third-person player movement, camera follow/orbit, Android touch controls and interaction feedback.
+- [ ] T112 Implement the canonical 30-NPC data roster and prototype schedule-driven movement with stable NPC IDs.
+- [ ] T113 Implement a first in-world mathematics activity with deterministic answer validation and completion feedback.
+- [ ] T114 Implement local player save/resume with backup recovery and interrupted-write tests.
+- [ ] T115 Add EditMode tests for maths validation, NPC roster integrity and activity completion.
+- [ ] T116 Configure Unity CI to run EditMode tests before producing a development APK.
+- [ ] T117 Resolve Unity license activation for CI; run the workflow and fix every compilation, test or build failure.
+- [ ] T118 Install the generated development APK on physical Android devices and test touch controls, save/resume, performance and crash recovery.
+- [ ] T119 Replace all greybox primitives with original production-quality art, rigs, animations, audio and reviewed licensed assets.
+- [ ] T120 Expand from the single market proof-of-concept into the complete authored district, mission campaign, 45 curriculum levels and dashboards.
