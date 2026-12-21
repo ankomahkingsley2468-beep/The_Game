@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "story_id": "asempa_community_project",
+  "title": "The Asempa Community Project",
+  "chapters": [
+    {
+      "id": "ch01_new_day",
+      "title": "A New Day in Asempa",
+      "summary": "Arrive in the district, meet Ama Serwaa, learn the controls and discover the community map.",
+      "npc": "N01",
+      "topic": "Orientation and number sense",
+      "objectives": [
+        [
+          "meet_guide",
+          "Meet Ama Serwaa at Welcome Square."
+        ],
+        [
+          "learn_controls",
+          "Practise walking, running and camera movement."
+        ],
+        [
+          "open_map",
+          "Explore the district map and identify the school and market."
+        ]
+      ],
+      "choice": "Choose whether to visit the school or market first; both paths rejoin."
+    },
+    {
+      "id": "ch02_market_count",
+      "title": "The Market's Missing Count",
+      "summary": "Help the market team reconcile produce counts, weights and customer change.",
+      "npc": "N10",
+      "topic": "Tally marks, multiplication, weighing and change",
+      "objectives": [
+        [
+          "meet_coordinator",
+          "Speak with Daniel Ofori."
+        ],
+        [
+          "count_stock",
+          "Help Akua Danso check a crate count."
+        ],
+        [
+          "market_math",
+          "Complete the practical market total activity."
+        ]
+      ],
+      "choice": "Choose to help the fruit stall or provisions stall first; both remain available."
+    },
+    {
+      "id": "ch03_school_garden",
+      "title": "A Better School Garden",
+      "summary": "Help teachers and learners plan garden rows, measure the plot and share water fairly.",
+      "npc": "N02",
+      "topic": "Area, perimeter, rows, fractions and water planning",
+      "objectives": [
+        [
+          "inspect_garden",
+          "Visit the school garden with Esi Owusu."
+        ],
+        [
+          "measure_plot",
+          "Record the garden's length and width."
+        ],
+        [
+          "plan_rows",
+          "Calculate rows and share water between plots."
+        ]
+      ],
+      "choice": "Choose which garden bed to plan first; required learning remains accessible."
+    },
+    {
+      "id": "ch04_pavilion_plan",
+      "title": "The Pavilion Plan",
+      "summary": "Work with the builders to measure a safe community pavilion and estimate materials.",
+      "npc": "N23",
+      "topic": "Shapes, measurement, scale drawings and material estimates",
+      "objectives": [
+        [
+          "meet_supervisor",
+          "Meet Josephine Addo at the Builders' Yard."
+        ],
+        [
+          "measure_floor",
+          "Measure the pavilion floor plan."
+        ],
+        [
+          "estimate_materials",
+          "Calculate area and estimate materials."
+        ]
+      ],
+      "choice": "Choose the pavilion layout style; either layout teaches the same required skills."
+    },
+    {
+      "id": "ch05_on_time",
+      "title": "On Time, Together",
+      "summary": "Coordinate safe community transport using route maps, timetables and passenger counts.",
+      "npc": "N19",
+      "topic": "Route maps, timetables, elapsed time and passenger counts",
+      "objectives": [
+        [
+          "read_timetable",
+          "Read the junction timetable with Linda Appiah."
+        ],
+        [
+          "plan_route",
+          "Compare two safe passenger routes."
+        ],
+        [
+          "count_passengers",
+          "Check passenger counts and journey time."
+        ]
+      ],
+      "choice": "Choose which route to plan first; both are available."
+    },
+    {
+      "id": "ch06_sports_day",
+      "title": "The Community Sports Day",
+      "summary": "Help organise a friendly sports day and record team scores fairly.",
+      "npc": "N25",
+      "topic": "Scores, averages, tables, graphs and fair team planning",
+      "objectives": [
+        [
+          "meet_coach",
+          "Meet Mary Amponsah at Sports Park."
+        ],
+        [
+          "record_scores",
+          "Record scores from practice games."
+        ],
+        [
+          "compare_results",
+          "Calculate averages and compare team results."
+        ]
+      ],
+      "choice": "Choose a friendly event to help organise; all learners can complete the chapter."
+    },
+    {
+      "id": "ch07_celebration",
+      "title": "Asempa Celebration",
+      "summary": "Review the pavilion budget, community progress and volunteer contributions before the celebration.",
+      "npc": "N28",
+      "topic": "Project budgets, progress review and data interpretation",
+      "objectives": [
+        [
+          "review_budget",
+          "Review the community project budget."
+        ],
+        [
+          "review_progress",
+          "Compare planned and completed project work."
+        ],
+        [
+          "community_celebration",
+          "Help prepare the community celebration."
+        ]
+      ],
+      "choice": "Choose the celebration decorations; the main story outcome remains shared."
+    }
+  ]
+}
