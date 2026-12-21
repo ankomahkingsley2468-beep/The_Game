@@ -6,8 +6,12 @@ const MARKET_CHALLENGE := preload("res://scripts/market_challenge.gd")
 const WORLD_CLOCK := preload("res://scripts/world_clock.gd")
 const NPC_SIMULATOR := preload("res://scripts/npc_schedule_simulator.gd")
 const MISSION_SERVICE := preload("res://scripts/mission_progress_service.gd")
+const DISTRICT_BUILDER := preload("res://scripts/asempa_district_blockout.gd")
 
 func _ready() -> void:
+    var district := DISTRICT_BUILDER.new()
+    add_child(district)
+
     var player := PLAYER_SCENE.instantiate()
     add_child(player)
     player.global_position = Vector3(0.0, 1.2, 4.0)
