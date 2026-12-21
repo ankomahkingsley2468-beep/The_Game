@@ -6,6 +6,7 @@ const SAVE_SERVICE := preload("res://scripts/local_save_service.gd")
 
 var chapters: Array[Dictionary] = []
 var progress := _empty_progress()
+var persist_to_disk := true
 
 func _ready() -> void:
     chapters = _load_chapters()
@@ -96,6 +97,8 @@ func _find_chapter(chapter_id: String) -> Dictionary:
     return chapters[index] if index >= 0 else {}
 
 func _save_progress() -> Error:
+    if not persist_to_disk:
+        return OK
     var save_data := SAVE_SERVICE.load_game()
     save_data["story_progress"] = progress.duplicate(true)
     return SAVE_SERVICE.save_game(save_data)
