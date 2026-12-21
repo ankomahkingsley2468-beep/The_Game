@@ -23,5 +23,7 @@ jobs:
         run: godot --headless --path . --script res://tests/test_math_validator.gd
       - name: Validate NPC and curriculum catalogs
         run: godot --headless --path . --script res://tests/test_content_catalogs.gd
+      - name: Validate NPC daily schedule transitions
+        run: godot --headless --path . --script res://tests/test_npc_schedule.gd
       - name: Boot the game scene headlessly
         run: godot --headless --path . --quit-after 3
