@@ -41,16 +41,32 @@ namespace UltimateMathsAdventure
         }
         public static bool TryLoad(out LocalGameSave save)
         {
+            if (TryRead(SavePath, out save)) return true;
+            string backup=SavePath+".bak";
+            if (TryRead(backup, out save))
+            {
+                Debug.LogWarning("Restored the previous known-good local save from backup.");
+                return true;
+            }
             save=null;
-            if(!File.Exists(SavePath)) return false;
-            try { save=JsonUtility.FromJson<LocalGameSave>(File.ReadAllText(SavePath)); return save!=null && save.schemaVersion==1; }
+            return false;
+        }
+
+        private static bool TryRead(string path,out LocalGameSave save)
+        {
+            save=null;
+            if(!File.Exists(path)) return false;
+            try
+            {
+                LocalGameSave candidate=JsonUtility.FromJson<LocalGameSave>(File.ReadAllText(path));
+                if(candidate==null || candidate.schemaVersion!=1) return false;
+                save=candidate;
+                return true;
+            }
             catch(Exception ex)
             {
-                Debug.LogError("Primary save could not be read: "+ex.Message);
-                string backup=SavePath+".bak";
-                if(!File.Exists(backup)) return false;
-                try { save=JsonUtility.FromJson<LocalGameSave>(File.ReadAllText(backup)); return save!=null && save.schemaVersion==1; }
-                catch(Exception backupError) { Debug.LogError("Backup save could not be read: "+backupError.Message); return false; }
+                Debug.LogError("Save could not be read at "+path+": "+ex.Message);
+                return false;
             }
         }
     }
