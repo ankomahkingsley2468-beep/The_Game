@@ -12,6 +12,7 @@ namespace UltimateMathsAdventure.Editor
         [MenuItem("Ultimate Maths Adventure/Build First Playable District Blockout")]
         public static void Build()
         {
+            UrpProjectSetup.EnsureConfigured();
             System.IO.Directory.CreateDirectory("Assets/_Project/Scenes");
             Scene scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
             scene.name="AsempaDistrict_Blockout";
