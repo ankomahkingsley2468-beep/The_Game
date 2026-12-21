@@ -32,7 +32,7 @@ func _build_panel() -> void:
 
     _answer = LineEdit.new()
     _answer.placeholder_text = "Enter your answer in GH₵"
-    _answer.keyboard_type = LineEdit.KEYBOARD_TYPE_NUMBER
+    _answer.virtual_keyboard_type = LineEdit.KEYBOARD_TYPE_NUMBER
     column.add_child(_answer)
 
     var check_button := Button.new()
