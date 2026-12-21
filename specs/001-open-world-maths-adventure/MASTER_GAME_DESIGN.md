@@ -460,7 +460,7 @@ Track attempts, hints used, correct/incorrect status, topic, elapsed activity ti
 
 ### 12.1 Visual language
 
-The visual target is a cinematic, semi-photorealistic 3D world with warm natural lighting, detailed but readable environments, believable character proportions, expressive facial animation, realistic material response and rich composition. The target must be adapted to Android budgets: art direction, lighting, colour, silhouettes and camera composition create quality; raw polygon count alone does not.
+The visual target is a cinematic, photorealistic-direction 3D world with warm natural lighting, detailed but readable environments, believable character proportions, expressive facial animation, realistic material response and rich composition. The target must be adapted to Android budgets: art direction, lighting, colour, silhouettes and camera composition create quality; raw polygon count alone does not.
 
 **Reference-image translation rules**
 - Treat previously shown screenshots as visual direction only, not assets or proof of existing gameplay.
