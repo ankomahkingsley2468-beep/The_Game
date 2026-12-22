@@ -6,8 +6,13 @@ var _service: Node
 var _panel: PanelContainer
 var _list: VBoxContainer
 
+func configure(service: Node) -> void:
+    _service = service
+
 func _ready() -> void:
-    _service = MISSION_SERVICE.new()
+    if not is_instance_valid(_service):
+        _service = MISSION_SERVICE.new()
+        add_child(_service)
     _service.chapters = _service._load_chapters()
     var open := Button.new()
     open.text = "STORY JOURNAL"

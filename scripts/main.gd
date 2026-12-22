@@ -78,6 +78,7 @@ func _ready() -> void:
 
     var story_journal := STORY_JOURNAL.new()
     add_child(story_journal)
+    story_journal.configure(_mission_service)
 
 func _on_guide_interacted() -> void:
     var result: Error = _mission_service.complete_objective("ch01_new_day", "meet_guide")
