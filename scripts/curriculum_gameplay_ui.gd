@@ -64,6 +64,7 @@ func _build_ui() -> void:
     check_button.text = "CHECK"
     column.add_child(check_button)
     check_button.pressed.connect(_check_answer)
+    _answer.text_submitted.connect(func(_value: String): _check_answer())
 
     _hint = Label.new()
     _hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

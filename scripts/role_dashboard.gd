@@ -34,7 +34,12 @@ func _build_dashboard(profile: Dictionary) -> void:
 
     var save_data := SAVE_SERVICE.load_game()
     var completed_ids: Variant = save_data.get("completed_level_ids", [])
-    var completed_count := completed_ids.size() if typeof(completed_ids) == TYPE_ARRAY else 0
+    var completed_count := 0
+    if typeof(completed_ids) == TYPE_ARRAY:
+        var grade_prefix := str(profile.get("grade", "")).to_lower().replace(" ", "_") + "_"
+        for completed_id in completed_ids:
+            if str(completed_id).begins_with(grade_prefix):
+                completed_count += 1
     var progress := Label.new()
     progress.text = "Maths lessons: " + str(completed_count) + "/15"
     column.add_child(progress)
