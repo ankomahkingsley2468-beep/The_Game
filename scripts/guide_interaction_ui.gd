@@ -6,6 +6,7 @@ var _button: Button
 var _message: Label
 
 func _ready() -> void:
+    name = "GuideInteractionUI"
     _button = Button.new()
     _button.text = "TALK TO AMA"
     _button.anchor_left = 0.5

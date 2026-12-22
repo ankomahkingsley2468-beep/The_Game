@@ -16,6 +16,7 @@ const GUIDE_UI := preload("res://scripts/guide_interaction_ui.gd")
 const SAVE_SERVICE := preload("res://scripts/local_save_service.gd")
 
 var _world_clock: Node
+var _mission_service: Node
 
 func _ready() -> void:
     var district := DISTRICT_BUILDER.new()
@@ -43,29 +44,57 @@ func _ready() -> void:
     autosave.autostart = true
     add_child(autosave)
     autosave.timeout.connect(_save_session)
+
     var npc_simulator := NPC_SIMULATOR.new()
     add_child(npc_simulator)
     npc_simulator.bind_clock(clock)
 
-    var mission_service := MISSION_SERVICE.new()
-    add_child(mission_service)
+    _mission_service = MISSION_SERVICE.new()
+    add_child(_mission_service)
+
+    var guide := GUIDE_NPC.new()
+    guide.name = "AmaSerwaa"
+    guide.position = Vector3(0, 0, 16)
+    add_child(guide)
+    guide.configure_player(player)
+
+    var guide_ui := GUIDE_UI.new()
+    add_child(guide_ui)
+    guide.nearby_changed.connect(guide_ui.set_nearby)
+    guide_ui.guide_interacted.connect(_on_guide_interacted)
 
     var profile_setup := PROFILE_SETUP.new()
     add_child(profile_setup)
     if not PROFILE_SERVICE.get_profile().is_empty():
-        var dashboard := ROLE_DASHBOARD.new()
-        add_child(dashboard)
+        _add_role_dashboard()
     else:
-        profile_setup.profile_created.connect(func():
-            var dashboard := ROLE_DASHBOARD.new()
-            add_child(dashboard)
-        )
+        profile_setup.profile_created.connect(_add_role_dashboard)
 
     var activity := MARKET_CHALLENGE.new()
     add_child(activity)
-
     var curriculum_ui := CURRICULUM_UI.new()
     add_child(curriculum_ui)
+
+func _on_guide_interacted() -> void:
+    var result: Error = _mission_service.complete_objective("ch01_new_day", "meet_guide")
+    var message := "Ama: Welcome to Asempa! Let's explore the community and learn how maths helps people every day."
+    if result == OK:
+        message += " Your first story objective is complete."
+    elif result == ERR_UNAUTHORIZED:
+        message += " You can return to this task after the earlier story goals."
+    elif result == ERR_DOES_NOT_EXIST:
+        message += " Your story journal is ready for the next activity."
+    $GuideInteractionUI.show_message(message) if has_node("GuideInteractionUI") else _show_guide_message(message)
+
+func _show_guide_message(message: String) -> void:
+    for child in get_children():
+        if child is CanvasLayer and child.has_method("show_message"):
+            child.show_message(message)
+            return
+
+func _add_role_dashboard() -> void:
+    var dashboard := ROLE_DASHBOARD.new()
+    add_child(dashboard)
 
 func _notification(what: int) -> void:
     if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_WM_CLOSE_REQUEST:
