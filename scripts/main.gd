@@ -14,6 +14,7 @@ const CURRICULUM_UI := preload("res://scripts/curriculum_gameplay_ui.gd")
 const GUIDE_NPC := preload("res://scripts/guide_npc.gd")
 const GUIDE_UI := preload("res://scripts/guide_interaction_ui.gd")
 const SAVE_SERVICE := preload("res://scripts/local_save_service.gd")
+const NPC_PRESENTER := preload("res://scripts/npc_world_presenter.gd")
 const STORY_JOURNAL := preload("res://scripts/story_journal_ui.gd")
 
 var _world_clock: Node
@@ -49,6 +50,9 @@ func _ready() -> void:
     var npc_simulator := NPC_SIMULATOR.new()
     add_child(npc_simulator)
     npc_simulator.bind_clock(clock)
+    var npc_presenter := NPC_PRESENTER.new()
+    add_child(npc_presenter)
+    npc_presenter.bind_simulator(npc_simulator)
 
     _mission_service = MISSION_SERVICE.new()
     add_child(_mission_service)
