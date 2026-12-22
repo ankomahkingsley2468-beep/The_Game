@@ -22,6 +22,7 @@ var _mission_service: Node
 var _player: CharacterBody3D
 
 func _ready() -> void:
+    var saved_session := SAVE_SERVICE.load_game()
     var district := DISTRICT_BUILDER.new()
     add_child(district)
 
@@ -50,7 +51,6 @@ func _ready() -> void:
     var clock := WORLD_CLOCK.new()
     add_child(clock)
     _world_clock = clock
-    var saved_session := SAVE_SERVICE.load_game()
     if typeof(saved_session.get("world_clock", {})) == TYPE_DICTIONARY:
         clock.load_save_data(saved_session.get("world_clock", {}))
     var autosave := Timer.new()
