@@ -19,6 +19,7 @@ const STORY_JOURNAL := preload("res://scripts/story_journal_ui.gd")
 
 var _world_clock: Node
 var _mission_service: Node
+var _player: CharacterBody3D
 
 func _ready() -> void:
     var district := DISTRICT_BUILDER.new()
@@ -26,7 +27,18 @@ func _ready() -> void:
 
     var player := PLAYER_SCENE.instantiate()
     add_child(player)
-    player.global_position = Vector3(0.0, 1.2, 4.0)
+    _player = player
+    var saved_player: Variant = saved_session.get("player", {})
+    if typeof(saved_player) == TYPE_DICTIONARY and saved_player.has("position"):
+        var saved_position: Variant = saved_player.get("position")
+        if typeof(saved_position) == TYPE_ARRAY and saved_position.size() == 3:
+            player.global_position = Vector3(float(saved_position[0]), float(saved_position[1]), float(saved_position[2]))
+        else:
+            player.global_position = Vector3(0.0, 1.2, 4.0)
+        var saved_rotation: Variant = saved_player.get("rotation_y", 0.0)
+        player.rotation.y = float(saved_rotation)
+    else:
+        player.global_position = Vector3(0.0, 1.2, 4.0)
 
     var controls := MOBILE_CONTROLS.new()
     add_child(controls)
@@ -116,4 +128,9 @@ func _save_session() -> void:
         return
     var save_data := SAVE_SERVICE.load_game()
     save_data["world_clock"] = _world_clock.to_save_data()
+    if is_instance_valid(_player):
+        save_data["player"] = {
+            "position": [_player.global_position.x, _player.global_position.y, _player.global_position.z],
+            "rotation_y": _player.rotation.y
+        }
     SAVE_SERVICE.save_game(save_data)
