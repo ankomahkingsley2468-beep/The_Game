@@ -14,6 +14,7 @@ const CURRICULUM_UI := preload("res://scripts/curriculum_gameplay_ui.gd")
 const GUIDE_NPC := preload("res://scripts/guide_npc.gd")
 const GUIDE_UI := preload("res://scripts/guide_interaction_ui.gd")
 const SAVE_SERVICE := preload("res://scripts/local_save_service.gd")
+const STORY_JOURNAL := preload("res://scripts/story_journal_ui.gd")
 
 var _world_clock: Node
 var _mission_service: Node
@@ -74,6 +75,9 @@ func _ready() -> void:
     add_child(activity)
     var curriculum_ui := CURRICULUM_UI.new()
     add_child(curriculum_ui)
+
+    var story_journal := STORY_JOURNAL.new()
+    add_child(story_journal)
 
 func _on_guide_interacted() -> void:
     var result: Error = _mission_service.complete_objective("ch01_new_day", "meet_guide")
