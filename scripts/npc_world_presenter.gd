@@ -20,7 +20,7 @@ func bind_simulator(simulator: Node) -> void:
     if not simulator.npc_location_changed.is_connected(_on_npc_location_changed):
         simulator.npc_location_changed.connect(_on_npc_location_changed)
     for npc_id in _actors:
-        var location := simulator.get_location(npc_id)
+        var location: String = str(simulator.get_location(npc_id))
         if not location.is_empty():
             _move_actor(npc_id, location)
 

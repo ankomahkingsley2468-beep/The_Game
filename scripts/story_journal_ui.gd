@@ -48,8 +48,8 @@ func _refresh() -> void:
         child.queue_free()
     for chapter in _service.get_chapters():
         var chapter_id := str(chapter.get("id", ""))
-        var unlocked := _service.is_chapter_unlocked(chapter_id)
-        var complete := _service.progress.get("completed_chapters", []).has(chapter_id)
+        var unlocked: bool = _service.is_chapter_unlocked(chapter_id)
+        var complete: bool = _service.progress.get("completed_chapters", []).has(chapter_id)
         var title := Label.new()
         title.text = ("✓ " if complete else ("▶ " if unlocked else "🔒 ")) + str(chapter.get("title", "Chapter"))
         title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

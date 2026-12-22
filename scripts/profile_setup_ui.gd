@@ -76,10 +76,10 @@ func _on_role_changed(index: int) -> void:
     _grade_select.visible = index == 0
 
 func _create_profile() -> void:
-    var roles := ["student", "teacher", "family"]
-    var grades := ["Basic 4", "Basic 5", "Basic 6"]
-    var role := roles[_role_select.selected]
-    var grade := grades[_grade_select.selected]
+    var roles: Array[String] = ["student", "teacher", "family"]
+    var grades: Array[String] = ["Basic 4", "Basic 5", "Basic 6"]
+    var role: String = roles[_role_select.selected]
+    var grade: String = grades[_grade_select.selected]
     var result: Error = PROFILE_SERVICE.create_profile(_name_input.text, role, grade)
     if result == OK:
         profile_created.emit()
