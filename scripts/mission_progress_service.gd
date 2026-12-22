@@ -63,7 +63,7 @@ func complete_objective(chapter_id: String, objective_id: String) -> Error:
         return ERR_UNAUTHORIZED
     var found := false
     for objective in chapter.get("objectives", []):
-        if str(objective.get("id", "")) == objective_id:
+        if _objective_id(objective) == objective_id:
             found = true
             break
     if not found:
@@ -81,10 +81,17 @@ func record_choice(chapter_id: String, choice_id: String) -> Error:
 func _refresh_chapter_completion(chapter: Dictionary) -> void:
     var chapter_id := str(chapter.get("id", ""))
     for objective in chapter.get("objectives", []):
-        if not is_objective_complete(chapter_id, str(objective.get("id", ""))):
+        if not is_objective_complete(chapter_id, _objective_id(objective)):
             return
     if not progress["completed_chapters"].has(chapter_id):
         progress["completed_chapters"].append(chapter_id)
+
+func _objective_id(objective: Variant) -> String:
+    if typeof(objective) == TYPE_DICTIONARY:
+        return str(objective.get("id", ""))
+    if typeof(objective) == TYPE_ARRAY and objective.size() >= 1:
+        return str(objective[0])
+    return ""
 
 func _chapter_index(chapter_id: String) -> int:
     for index in range(chapters.size()):

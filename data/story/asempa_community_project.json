@@ -10,18 +10,18 @@
       "npc": "N01",
       "topic": "Orientation and number sense",
       "objectives": [
-        [
-          "meet_guide",
-          "Meet Ama Serwaa at Welcome Square."
-        ],
-        [
-          "learn_controls",
-          "Practise walking, running and camera movement."
-        ],
-        [
-          "open_map",
-          "Explore the district map and identify the school and market."
-        ]
+        {
+          "id": "meet_guide",
+          "description": "Meet Ama Serwaa at Welcome Square."
+        },
+        {
+          "id": "learn_controls",
+          "description": "Practise walking, running and camera movement."
+        },
+        {
+          "id": "open_map",
+          "description": "Explore the district map and identify the school and market."
+        }
       ],
       "choice": "Choose whether to visit the school or market first; both paths rejoin."
     },
@@ -32,18 +32,18 @@
       "npc": "N10",
       "topic": "Tally marks, multiplication, weighing and change",
       "objectives": [
-        [
-          "meet_coordinator",
-          "Speak with Daniel Ofori."
-        ],
-        [
-          "count_stock",
-          "Help Akua Danso check a crate count."
-        ],
-        [
-          "market_math",
-          "Complete the practical market total activity."
-        ]
+        {
+          "id": "meet_coordinator",
+          "description": "Speak with Daniel Ofori."
+        },
+        {
+          "id": "count_stock",
+          "description": "Help Akua Danso check a crate count."
+        },
+        {
+          "id": "market_math",
+          "description": "Complete the practical market total activity."
+        }
       ],
       "choice": "Choose to help the fruit stall or provisions stall first; both remain available."
     },
@@ -54,18 +54,18 @@
       "npc": "N02",
       "topic": "Area, perimeter, rows, fractions and water planning",
       "objectives": [
-        [
-          "inspect_garden",
-          "Visit the school garden with Esi Owusu."
-        ],
-        [
-          "measure_plot",
-          "Record the garden's length and width."
-        ],
-        [
-          "plan_rows",
-          "Calculate rows and share water between plots."
-        ]
+        {
+          "id": "inspect_garden",
+          "description": "Visit the school garden with Esi Owusu."
+        },
+        {
+          "id": "measure_plot",
+          "description": "Record the garden's length and width."
+        },
+        {
+          "id": "plan_rows",
+          "description": "Calculate rows and share water between plots."
+        }
       ],
       "choice": "Choose which garden bed to plan first; required learning remains accessible."
     },
@@ -76,18 +76,18 @@
       "npc": "N23",
       "topic": "Shapes, measurement, scale drawings and material estimates",
       "objectives": [
-        [
-          "meet_supervisor",
-          "Meet Josephine Addo at the Builders' Yard."
-        ],
-        [
-          "measure_floor",
-          "Measure the pavilion floor plan."
-        ],
-        [
-          "estimate_materials",
-          "Calculate area and estimate materials."
-        ]
+        {
+          "id": "meet_supervisor",
+          "description": "Meet Josephine Addo at the Builders' Yard."
+        },
+        {
+          "id": "measure_floor",
+          "description": "Measure the pavilion floor plan."
+        },
+        {
+          "id": "estimate_materials",
+          "description": "Calculate area and estimate materials."
+        }
       ],
       "choice": "Choose the pavilion layout style; either layout teaches the same required skills."
     },
@@ -98,18 +98,18 @@
       "npc": "N19",
       "topic": "Route maps, timetables, elapsed time and passenger counts",
       "objectives": [
-        [
-          "read_timetable",
-          "Read the junction timetable with Linda Appiah."
-        ],
-        [
-          "plan_route",
-          "Compare two safe passenger routes."
-        ],
-        [
-          "count_passengers",
-          "Check passenger counts and journey time."
-        ]
+        {
+          "id": "read_timetable",
+          "description": "Read the junction timetable with Linda Appiah."
+        },
+        {
+          "id": "plan_route",
+          "description": "Compare two safe passenger routes."
+        },
+        {
+          "id": "count_passengers",
+          "description": "Check passenger counts and journey time."
+        }
       ],
       "choice": "Choose which route to plan first; both are available."
     },
@@ -120,18 +120,18 @@
       "npc": "N25",
       "topic": "Scores, averages, tables, graphs and fair team planning",
       "objectives": [
-        [
-          "meet_coach",
-          "Meet Mary Amponsah at Sports Park."
-        ],
-        [
-          "record_scores",
-          "Record scores from practice games."
-        ],
-        [
-          "compare_results",
-          "Calculate averages and compare team results."
-        ]
+        {
+          "id": "meet_coach",
+          "description": "Meet Mary Amponsah at Sports Park."
+        },
+        {
+          "id": "record_scores",
+          "description": "Record scores from practice games."
+        },
+        {
+          "id": "compare_results",
+          "description": "Calculate averages and compare team results."
+        }
       ],
       "choice": "Choose a friendly event to help organise; all learners can complete the chapter."
     },
@@ -142,18 +142,18 @@
       "npc": "N28",
       "topic": "Project budgets, progress review and data interpretation",
       "objectives": [
-        [
-          "review_budget",
-          "Review the community project budget."
-        ],
-        [
-          "review_progress",
-          "Compare planned and completed project work."
-        ],
-        [
-          "community_celebration",
-          "Help prepare the community celebration."
-        ]
+        {
+          "id": "review_budget",
+          "description": "Review the community project budget."
+        },
+        {
+          "id": "review_progress",
+          "description": "Compare planned and completed project work."
+        },
+        {
+          "id": "community_celebration",
+          "description": "Help prepare the community celebration."
+        }
       ],
       "choice": "Choose the celebration decorations; the main story outcome remains shared."
     }
