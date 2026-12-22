@@ -73,9 +73,6 @@ func _ready() -> void:
 
     var activity := MARKET_CHALLENGE.new()
     add_child(activity)
-    var curriculum_ui := CURRICULUM_UI.new()
-    add_child(curriculum_ui)
-
     var story_journal := STORY_JOURNAL.new()
     add_child(story_journal)
     story_journal.configure(_mission_service)
@@ -89,7 +86,10 @@ func _on_guide_interacted() -> void:
         message += " You can return to this task after the earlier story goals."
     elif result == ERR_DOES_NOT_EXIST:
         message += " Your story journal is ready for the next activity."
-    $GuideInteractionUI.show_message(message) if has_node("GuideInteractionUI") else _show_guide_message(message)
+    _show_guide_message(message)
+    for child in get_children():
+        if child.has_method("refresh"):
+            child.refresh()
 
 func _show_guide_message(message: String) -> void:
     for child in get_children():
@@ -100,6 +100,8 @@ func _show_guide_message(message: String) -> void:
 func _add_role_dashboard() -> void:
     var dashboard := ROLE_DASHBOARD.new()
     add_child(dashboard)
+    var curriculum_ui := CURRICULUM_UI.new()
+    add_child(curriculum_ui)
 
 func _notification(what: int) -> void:
     if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_WM_CLOSE_REQUEST:
